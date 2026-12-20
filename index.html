@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15191c">
+  <title>AnyMechs | Model workshop</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header>
+    <img src="./mark.svg" alt="" width="39" height="34">
+    <h1>ANYMECHS</h1><span class="tag">Model workshop</span>
+    <div class="status"><i></i><span id="backend">Loading</span></div>
+    <button class="export" id="save" disabled><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>Save view</button>
+  </header>
+  <main>
+    <section id="stage" aria-label="3D model">
+      <div id="canvas"></div>
+      <div class="identity">
+        <div><b id="code"></b><span id="weight"></span></div>
+        <h2 id="chassis"></h2>
+      </div>
+      <div class="orbit">
+        <button id="spin" title="Turntable" aria-label="Turntable" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 16c-6-2-5-7 2-8 7-1 14 1 14 4s-5 5-12 5m4-4-4 4 4 4M12 4v5"/></svg></button>
+        <button id="reset" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M3 9V4m0 5h5M3 9a9 9 0 1 1 1 9"/></svg></button>
+      </div>
+      <div id="busy" role="status">Preparing studio</div>
+      <span class="hint">Drag to orbit <b>/</b> Scroll to zoom</span>
+      <div class="views" id="views" role="group" aria-label="Camera">
+        <button data-view="hero" aria-pressed="true">3/4</button>
+        <button data-view="front">Front</button><button data-view="port">Left</button>
+        <button data-view="starboard">Right</button><button data-view="rear">Rear</button>
+        <button data-view="top">Top</button>
+      </div>
+      <div id="stats"><span id="triangles"></span> tris</div>
+    </section>
+    <aside aria-label="Workshop controls" inert>
+      <section>
+        <h3>Surface</h3>
+        <div class="options" id="surface">
+          <button data-mode="paint" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5zM3 7v10l9 5 9-5V7M12 12v10"/><path class="fill" d="m12 12 9-5v10l-9 5z"/></svg>Paint</button>
+          <button data-mode="clay"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 15q3 6 10 2"/></svg>Clay</button>
+          <button data-mode="wire"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 0v20m-9-5 18-10M3 7l18 10"/></svg>Wire</button>
+        </div>
+        <div class="livery"><span id="scheme"></span><div id="swatches" role="group" aria-label="Livery"></div></div>
+      </section>
+      <section class="fittings">
+        <h3><label for="fit">Factory fit</label></h3>
+        <div class="select"><select id="fit"></select></div>
+        <div class="bank"><span>Hardpoints</span><small>Click to fire</small></div>
+        <div id="mounts"></div>
+      </section>
+      <section>
+        <h3>Motion</h3>
+        <div class="options" id="motion">
+          <button data-action="idle" aria-pressed="true">Idle</button>
+          <button data-action="walk">Walk</button>
+          <button data-action="run">Run</button>
+          <button data-action="fall">Fall</button>
+        </div>
+      </section>
+      <dl>
+        <div><dt>Height</dt><dd id="height"></dd></div>
+        <div><dt>Mass</dt><dd id="mass"></dd></div>
+        <div><dt>Joints</dt><dd id="bones"></dd></div>
+      </dl>
+    </aside>
+  </main>
+  <footer>
+    <div class="legend"><h3>Chassis</h3><span><b id="position"></b> / <span id="total"></span></span></div>
+    <button class="prev" aria-label="Previous chassis"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <nav id="lineup" aria-label="Chassis"></nav>
+    <button class="next" aria-label="Next chassis"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </footer>
+  <script type="module" src="./src/viewer.js"></script>
+</body>
+</html>

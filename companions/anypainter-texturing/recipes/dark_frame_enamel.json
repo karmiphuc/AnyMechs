@@ -1,0 +1,60 @@
+{
+ "recipe": "dark_frame_enamel",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Dark frame enamel",
+  "material": {
+   "kind": "patina",
+   "name": "dark_steel",
+   "height_scale_m": 0.001,
+   "constants": {
+    "roughness": 0.58,
+    "metallic": 0.0
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "opacity": 0.6
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {},
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [],
+  "filters": [
+   {
+    "kind": "hsl",
+    "lightness": 0.03,
+    "saturation": -0.06
+   },
+   {
+    "kind": "hsl",
+    "lightness": 0.06,
+    "saturation": 0.03,
+    "hue": 0.02,
+    "mask": [
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "moisture",
+       "scale_m": 1.2,
+       "seed": 99,
+       "octaves": 4,
+       "low": 0.45,
+       "high": 0.9
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

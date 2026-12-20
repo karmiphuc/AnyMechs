@@ -1,0 +1,18 @@
+{
+  "recipe": "source_base",
+  "reference_world_height_m": 30,
+  "node": {
+    "kind": "fill",
+    "name": "Source base",
+    "material": {"kind": "uv_image", "path": "{SOURCE_TEX}"},
+    "channels": {
+      "basecolor": {},
+      "roughness": {},
+      "metallic": {},
+      "ao": {},
+      "normal": {},
+      "emissive": {},
+      "height": {"enabled": false}
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "asset_height_m": 13.3,
+  "materials_dir": "materials",
+  "px_per_m": 128,
+  "layers": [
+    {"recipe": "off_white_enamel_aged", "id_material": ["Field enamel"]},
+    {"recipe": "dark_frame_enamel", "id_material": ["Frame enamel"]},
+    {"recipe": "roughness_breakup", "id_material": ["Field enamel", "Frame enamel"], "opacity_scale": 0.5},
+    {"recipe": "shell_paint_wear__chips_to_dark_steel", "id_material": ["Field enamel"], "opacity_scale": 0.6},
+    {"recipe": "frame_wear__edge_highlights", "id_material": ["Frame enamel"], "opacity_scale": 0.4},
+    {"recipe": "deposits__cavity_seam_grime", "id_material": ["Field enamel", "Frame enamel"], "opacity_scale": 0.5},
+    {"recipe": "deposits__dust_on_upward_faces", "id_material": ["Field enamel"], "opacity_scale": 0.3}
+  ]
+}

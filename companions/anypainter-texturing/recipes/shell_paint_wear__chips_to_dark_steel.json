@@ -1,0 +1,78 @@
+{
+ "recipe": "shell_paint_wear__chips_to_dark_steel",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Chips to dark steel",
+  "material": {
+   "kind": "patina",
+   "name": "bare_steel",
+   "constants": {
+    "roughness": 0.5,
+    "metallic": 0.85,
+    "height": -0.0015
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "opacity": 0.6
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {},
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "edge_wear",
+     "wear_level": 0.55,
+     "curvature": "broad",
+     "breakup": {
+      "kind": "grunge",
+      "scale_m": 0.22,
+      "seed": 217,
+      "octaves": 5,
+      "low": 0.2,
+      "high": 0.8
+     }
+    }
+   },
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "edge_wear",
+     "wear_level": 0.6,
+     "breakup": {
+      "kind": "fbm",
+      "scale_m": 0.15,
+      "seed": 218,
+      "octaves": 4
+     }
+    },
+    "blend": "max"
+   },
+   {
+    "kind": "smoothstep",
+    "low": 0.3,
+    "high": 0.5
+   }
+  ],
+  "filters": [
+   {
+    "kind": "hsl",
+    "lightness": -0.38,
+    "saturation": 0.05,
+    "hue": 0.03
+   }
+  ]
+ }
+}

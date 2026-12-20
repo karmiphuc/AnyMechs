@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AnyMechs | Evidence sheets</title><link rel="icon" href="data:,">
+<script type="module">
+import * as T from 'three/webgpu'
+import {STLLoader} from 'three/addons/loaders/STLLoader.js'
+import {readPack} from '../skills/anymechs-stl/scripts/read-pack.mjs'
+import '@fontsource/barlow-condensed/latin-700.css'
+import '@fontsource/ibm-plex-mono/latin-500.css'
+const sheet = (w,h,title,sub)=>{
+  const c=document.createElement('canvas')
+  c.width=w
+  c.height=h
+  const ctx=c.getContext('2d')
+  ctx.fillStyle='#101619'
+  ctx.fillRect(0,0,w,h)
+  const label=(x,y,str,hi=false)=>{
+    ctx.fillStyle=hi?'#dcff92':'#eeeae3'
+    ctx.font=hi?'700 30px "Barlow Condensed"':'500 17px "IBM Plex Mono"'
+    ctx.fillText(str,x,y)
+  }
+  label(16,35,title,true)
+  label(16,64,sub)
+  return {c,ctx,label}
+}
+window.drawSheets=async(base)=>{
+  await Promise.all([document.fonts.load('700 30px "Barlow Condensed"'),document.fonts.load('500 17px "IBM Plex Mono"')])
+  const out={}
+  for (const pair of [false,true]){
+    const {ctx,c,label} = sheet(1440,pair ? 962 : 908,pair?'RAMPART   /   OCCLUSION CHECK':'RAMPART   /   TRUE PROFILES',
+      pair?'Angled clay views separate the barrels. Same cameras across both fits.':'Port and starboard at one scale. Clay and field shader use identical geometry within each fit.')
+    const views=pair?['19-port-offset','05-top','20-starboard-offset']:['02-port','03-starboard','02-port','03-starboard']
+    const w=pair?462:350
+    for(const [i,folder] of ['r01-stock','r01-refit'].entries()) {
+      const y=85+i*(pair ? 444 : 411)
+      label(12,y+24,i?'RMP-B    /    BREACH':'RMP-1    /    STOCK',true)
+      for (const [j,v] of views.entries()) {
+        const phase=pair || j<2?'clay':'paint'
+        const img=new Image()
+        img.src=base+folder+'/'+phase+'/'+v+'.png'
+        await img.decode()
+        const x=12+j*(w+5),h=pair ? 346 : w/1.2
+        ctx.drawImage(img,x+(pair?23:0),y+34,h*1.2,h)
+        label(x+(pair?23:0),y+60+(pair?346:h),v.slice(3).toUpperCase()+'   /   '+phase)
+      }
+    }
+    out[pair?'occlusion.png':'profiles.png']=c.toDataURL()
+  }
+  const {ctx,c,label}=sheet(1550,962,'HINGE   /   SOURCE AND MIRRORED PACK','Identical scene units and neutral clay. The bore axis is vertical. Near and far use actual packed indices.')
+  const bytes = async name=>await(await fetch(base+'hinge/hinge.'+name)).arrayBuffer()
+  const geo = new STLLoader().parse(await bytes('stl'))
+  geo.translate(0,0,-5).rotateX(-Math.PI/2).scale(.02,.02,.02)
+  const {blocks}=await readPack(new Uint8Array(await bytes('mesh')))
+  const scene=new T.Scene(),renderer=new T.WebGPURenderer({antialias:true})
+  await renderer.init()
+  renderer.setSize(600,384)
+  scene.background=new T.Color(0x414c55)
+  const main=new T.DirectionalLight(0xfef9ef,2.7)
+  main.position.set(-3,7,-4)
+  const rim=new T.DirectionalLight(0xc8dcfe,1.9)
+  rim.position.set(4,3,6)
+  scene.add(main,rim,new T.HemisphereLight(0xffffff,0x918d89,1.0))
+  const mat=new T.MeshStandardMaterial({color:0xb6babd,roughness:.43,metalness:.13})
+  const mesh=new T.Mesh(geo,mat)
+  scene.add(mesh)
+  const cam=new T.OrthographicCamera(-1.04,1.04,.6656,-.6656,.01,40)
+  const all=[geo]
+  for(const level of ['near','far']) for(const b of blocks) {
+    const g=new T.BufferGeometry()
+    g.setAttribute('position',new T.BufferAttribute(b.positions,3))
+    g.setAttribute('normal',new T.BufferAttribute(b.normals,3))
+    g.setIndex(new T.BufferAttribute(b[level],1))
+    all.push(g)
+  }
+  for(const [i,v] of [[0,0,1],[-1,0,0],[1,0,0],[0,1,0],[.5,1,1.4]].entries()){
+    const x=10+307*i
+    label(x,105,['FRONT','LEFT','RIGHT','BORE','OBLIQUE'][i])
+    cam.position.set(...v).multiplyScalar(5)
+    cam.up.set(0,i===3?0:1,i===3?-1:0)
+    cam.lookAt(0,0,0)
+    renderer.render(scene,cam)
+    ctx.drawImage(renderer.domElement,x,117,301,193)
+  }
+  for(const [i,g] of all.entries()) {
+    const x=10+307*i
+    mesh.geometry=g
+    const triangles = (g.index?.count ?? g.attributes.position.count) / 3
+    label(x,360,['SOURCE','LEFT','RIGHT','LEFT','RIGHT'][i]+'   /   '+triangles+' TRI',true)
+    label(x,393,['Neutral print','Near   /   ivory ID','Near   /   slate ID','Far   /   ivory ID','Far   /   slate ID'][i])
+    for (const [j,v] of [[0,1,0],[.44,1.5,1.05]].entries()) {
+      cam.position.set(...v).multiplyScalar(5)
+      cam.up.set(0,j?1:0,j?0:-1)
+      cam.lookAt(0,0,0)
+      renderer.render(scene,cam)
+      ctx.drawImage(renderer.domElement,x,416+204*j,301,193)
+    }
+  }
+  label(12,874,'Inspect the opening and bevel before adding any finish. The far bore shows the cost of reduction.',true)
+  label(12,916,'One source shell. Local Y passes through the print pivot (0, 0, 5). The right plate reflects local X and reverses winding.')
+  out['hinge.png']=c.toDataURL()
+  renderer.dispose()
+  return out
+}
+</script>
+</html>

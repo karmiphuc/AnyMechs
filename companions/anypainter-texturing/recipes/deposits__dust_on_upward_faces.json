@@ -1,0 +1,65 @@
+{
+ "recipe": "deposits__dust_on_upward_faces",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Dust on upward faces",
+  "material": {
+   "kind": "constant",
+   "constants": {
+    "basecolor": [
+     0.62,
+     0.57,
+     0.5
+    ],
+    "roughness": 0.9
+   }
+  },
+  "channels": {
+   "basecolor": {
+    "blend": "multiply"
+   },
+   "roughness": {},
+   "metallic": {
+    "enabled": false
+   },
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "dust_top",
+     "falloff": 2.0,
+     "low": 0.2,
+     "high": 0.9
+    }
+   },
+   {
+    "kind": "noise",
+    "noise": {
+     "kind": "fbm",
+     "scale_m": 0.5,
+     "seed": 6,
+     "octaves": 4,
+     "low": 0.3,
+     "high": 0.8
+    },
+    "blend": "multiply"
+   }
+  ],
+  "opacity": 0.55
+ }
+}

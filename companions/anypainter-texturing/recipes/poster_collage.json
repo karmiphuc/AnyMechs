@@ -1,0 +1,103 @@
+{
+ "recipe": "poster_collage",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "folder",
+  "name": "Posters",
+  "layers": [
+   {
+    "kind": "fill",
+    "name": "Poster collage, sun-faded, torn",
+    "material": {
+     "kind": "patina",
+     "name": "paper",
+     "projection": "upright",
+     "sharpness": 4,
+     "tile_size_m": 3.2,
+     "height_scale_m": 0.0012,
+     "constants": {
+      "roughness": 0.66,
+      "metallic": 0.0
+     },
+     "upright_top": true
+    },
+    "channels": {
+     "basecolor": {
+      "blend": "multiply"
+     },
+     "roughness": {},
+     "metallic": {},
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "blend": "add"
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "constant",
+      "value": 1.0
+     },
+     {
+      "kind": "combine",
+      "blend": "multiply",
+      "source": [
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "edge_wear",
+         "wear_level": 0.55,
+         "curvature": "broad"
+        }
+       },
+       {
+        "kind": "invert"
+       },
+       {
+        "kind": "smoothstep",
+        "low": 0.35,
+        "high": 0.45
+       }
+      ]
+     },
+     {
+      "kind": "combine",
+      "blend": "multiply",
+      "source": [
+       {
+        "kind": "noise",
+        "noise": {
+         "kind": "grunge",
+         "scale_m": 0.35,
+         "seed": 4402,
+         "octaves": 5
+        }
+       },
+       {
+        "kind": "smoothstep",
+        "low": 0.28,
+        "high": 0.31
+       }
+      ]
+     }
+    ],
+    "opacity": 0.71,
+    "filters": [
+     {
+      "kind": "hsl",
+      "saturation": -0.5,
+      "lightness": 0.18
+     }
+    ]
+   }
+  ]
+ }
+}

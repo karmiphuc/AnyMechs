@@ -1,0 +1,10 @@
+AnyMechs model workshop
+https://github.com/karmiphuc/AnyMechs
+
+The viewer uses Three.js under MIT and Barlow Condensed and IBM Plex Mono under
+the SIL Open Font License 1.1. The corresponding license texts travel with it.
+
+Poly Haven supplies the steel surface textures under CC0.
+https://polyhaven.com/a/blue_metal_plate
+https://polyhaven.com/a/rusty_metal_sheet
+https://polyhaven.com/license

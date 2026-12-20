@@ -1,0 +1,439 @@
+{
+ "materials_dir": "../../../../materials",
+ "source_tex": "work/jobs/shell/source_tex/1024",
+ "world_scale": 0.55,
+ "layers": [
+  {
+   "recipe": "source_base"
+  },
+  {
+   "layer": {
+    "kind": "fill",
+    "name": "Surface relief: worn ceramic",
+    "id_material": [
+     "M_Shell_Ceramic"
+    ],
+    "material": {
+     "kind": "patina",
+     "name": "grime",
+     "tile_size_m": 0.6,
+     "height_scale_m": 0.004,
+     "sharpness": 4
+    },
+    "channels": {
+     "basecolor": {
+      "enabled": false
+     },
+     "roughness": {
+      "enabled": false
+     },
+     "metallic": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     },
+     "normal": {
+      "opacity": 0.7
+     },
+     "height": {
+      "blend": "add"
+     }
+    }
+   }
+  },
+  {
+   "layer": {
+    "kind": "fill",
+    "name": "Surface relief: scratched metal",
+    "id_material": [
+     "M_Shell_Metal",
+     "M_Shell_Steel"
+    ],
+    "material": {
+     "kind": "patina",
+     "name": "bare_steel",
+     "tile_size_m": 0.5,
+     "height_scale_m": 0.0015,
+     "sharpness": 4
+    },
+    "channels": {
+     "basecolor": {
+      "enabled": false
+     },
+     "roughness": {
+      "enabled": false
+     },
+     "metallic": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     },
+     "normal": {
+      "opacity": 0.8
+     },
+     "height": {
+      "blend": "add"
+     }
+    }
+   }
+  },
+  {
+   "recipe": "roughness_breakup",
+   "id_material": [
+    "M_Shell_Ceramic",
+    "M_Shell_Metal",
+    "M_Shell_Steel"
+   ]
+  },
+  {
+   "recipe": "poster_collage",
+   "id_material": [
+    "M_Shell_Ceramic"
+   ],
+   "tile_size_m": 4.0,
+   "patch": {
+    "Poster collage, sun-faded, torn": {
+     "filters": [
+      {
+       "kind": "hsl",
+       "saturation": -0.3,
+       "lightness": 0.04
+      }
+     ],
+     "material": {
+      "height_scale_m": 0.025,
+      "height_zero": 0.737
+     }
+    }
+   }
+  },
+  {
+   "recipe": "shell_paint_wear",
+   "id_material": [
+    "M_Shell_Ceramic"
+   ],
+   "patch": {
+    "Chips to dark steel": {
+     "mask": [
+      {
+       "kind": "generator",
+       "generator": {
+        "kind": "edge_wear",
+        "wear_level": 0.72,
+        "curvature": "broad",
+        "breakup": {
+         "kind": "grunge",
+         "scale_m": 0.22,
+         "seed": 217,
+         "octaves": 5,
+         "low": 0.2,
+         "high": 0.8
+        },
+        "rim_weight": 1.0,
+        "width_m": 0.045
+       }
+      },
+      {
+       "kind": "generator",
+       "generator": {
+        "kind": "edge_wear",
+        "wear_level": 0.72,
+        "breakup": {
+         "kind": "fbm",
+         "scale_m": 0.15,
+         "seed": 218,
+         "octaves": 4
+        },
+        "rim_weight": 1.0,
+        "width_m": 0.045
+       },
+       "blend": "max"
+      },
+      {
+       "kind": "smoothstep",
+       "low": 0.25,
+       "high": 0.42
+      }
+     ],
+     "material": {
+      "constants": {
+       "height": -0.004
+      }
+     }
+    },
+    "Flaked patches": {
+     "opacity": 1.0,
+     "mask": [
+      {
+       "kind": "noise",
+       "noise": {
+        "kind": "grunge",
+        "scale_m": 0.55,
+        "seed": 6262,
+        "octaves": 6,
+        "low": 0.3,
+        "high": 0.72
+       }
+      },
+      {
+       "kind": "combine",
+       "source": [
+        {
+         "kind": "generator",
+         "generator": {
+          "kind": "edge_wear",
+          "wear_level": 0.82,
+          "curvature": "broad",
+          "rim_weight": 1.0,
+          "width_m": 0.12
+         }
+        },
+        {
+         "kind": "generator",
+         "generator": {
+          "kind": "position_gradient",
+          "low": 0.0,
+          "high": 0.42,
+          "invert": true
+         },
+         "blend": "max",
+         "opacity": 0.9
+        },
+        {
+         "kind": "generator",
+         "generator": {
+          "kind": "cavity_dirt",
+          "curvature": "broad",
+          "low": 0.0,
+          "high": 0.25
+         },
+         "blend": "max"
+        },
+        {
+         "kind": "constant",
+         "value": 0.3,
+         "blend": "max"
+        }
+       ],
+       "blend": "multiply"
+      },
+      {
+       "kind": "smoothstep",
+       "low": 0.44,
+       "high": 0.48
+      }
+     ],
+     "material": {
+      "constants": {
+       "height": -0.006
+      }
+     },
+     "channels": {
+      "normal": {
+       "opacity": 1.0
+      }
+     }
+    },
+    "Rust in chips": {
+     "material": {
+      "constants": {
+       "height": -0.004
+      }
+     },
+     "channels": {
+      "normal": {
+       "opacity": 1.0
+      }
+     }
+    }
+   },
+   "drop_children": [
+    "Impact chips"
+   ]
+  },
+  {
+   "recipe": "frame_wear",
+   "id_material": [
+    "M_Shell_Metal",
+    "M_Shell_Steel",
+    "M_Shell_Cable"
+   ],
+   "patch": {
+    "Edge highlights": {
+     "material": {
+      "constants": {
+       "height": -0.002
+      }
+     }
+    },
+    "Patchy rust": {
+     "channels": {
+      "normal": {
+       "opacity": 1.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "recipe": "rust_runoff",
+   "id_material": [
+    "M_Shell_Ceramic",
+    "M_Shell_Metal",
+    "M_Shell_Steel"
+   ],
+   "child_targets": {
+    "Rust bleed from chips and seams": {
+     "id_material": [
+      "M_Shell_Ceramic"
+     ]
+    },
+    "Frame rust tears": {
+     "id_material": [
+      "M_Shell_Metal",
+      "M_Shell_Steel"
+     ]
+    },
+    "Lower-leg corrosion": {
+     "id_material": [
+      "M_Shell_Metal",
+      "M_Shell_Steel"
+     ]
+    }
+   },
+   "patch": {
+    "Rust bleed from chips and seams": {
+     "opacity": 1.0,
+     "mask": [
+      {
+       "kind": "generator",
+       "generator": {
+        "kind": "drip_streaks",
+        "length_m": 2.5,
+        "stretch": 20,
+        "low": 0.25,
+        "high": 0.65,
+        "noise": {
+         "kind": "grunge",
+         "scale_m": 0.15,
+         "seed": 771,
+         "octaves": 5
+        }
+       },
+       "source": [
+        {
+         "kind": "generator",
+         "generator": {
+          "kind": "edge_wear",
+          "wear_level": 0.55,
+          "curvature": "broad",
+          "breakup": {
+           "kind": "grunge",
+           "scale_m": 0.22,
+           "seed": 217,
+           "octaves": 5,
+           "low": 0.2,
+           "high": 0.8
+          },
+          "rim_weight": 1.0,
+          "width_m": 0.045
+         }
+        },
+        {
+         "kind": "generator",
+         "generator": {
+          "kind": "edge_wear",
+          "wear_level": 0.6,
+          "breakup": {
+           "kind": "fbm",
+           "scale_m": 0.15,
+           "seed": 218,
+           "octaves": 4
+          },
+          "rim_weight": 1.0,
+          "width_m": 0.045
+         },
+         "blend": "max"
+        },
+        {
+         "kind": "smoothstep",
+         "low": 0.3,
+         "high": 0.5
+        },
+        {
+         "kind": "generator",
+         "generator": {
+          "kind": "cavity_dirt",
+          "curvature": "fine",
+          "low": 0.0,
+          "high": 0.1
+         },
+         "blend": "max",
+         "opacity": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    "Frame rust tears": {
+     "opacity": 0.6
+    },
+    "Lower-leg corrosion": {
+     "opacity": 0.5
+    }
+   }
+  },
+  {
+   "recipe": "deposits",
+   "child_targets": {
+    "Washed dirt film": {
+     "id_material": [
+      "M_Shell_Ceramic"
+     ]
+    },
+    "Sheltered dirt film": {
+     "id_material": [
+      "M_Shell_Ceramic"
+     ]
+    },
+    "General weathering tone": {
+     "id_material": [
+      "M_Shell_Ceramic"
+     ]
+    },
+    "Dust on upward faces": {
+     "id_material": [
+      "M_Shell_Ceramic"
+     ]
+    }
+   },
+   "patch": {
+    "Dirt runoff streaks": {
+     "opacity": 1.0
+    },
+    "Cavity & seam grime": {
+     "opacity": 1.0
+    },
+    "Ground splash grime": {
+     "opacity": 1.0
+    }
+   },
+   "id_material": [
+    "M_Shell_Ceramic",
+    "M_Shell_Metal",
+    "M_Shell_Steel",
+    "M_Shell_Cable",
+    "M_Shell_Rubber"
+   ]
+  }
+ ],
+ "height_normal_strength": 1.0
+}

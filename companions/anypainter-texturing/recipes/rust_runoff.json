@@ -1,0 +1,243 @@
+{
+ "recipe": "rust_runoff",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "folder",
+  "name": "Rust runoff",
+  "layers": [
+   {
+    "kind": "fill",
+    "name": "Rust bleed from chips and seams",
+    "material": {
+     "kind": "patina",
+     "name": "rust_heavy",
+     "constants": {
+      "roughness": 0.85,
+      "metallic": 0.0
+     }
+    },
+    "channels": {
+     "basecolor": {},
+     "roughness": {},
+     "metallic": {},
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "drip_streaks",
+       "length_m": 2.5,
+       "stretch": 20,
+       "low": 0.25,
+       "high": 0.65,
+       "noise": {
+        "kind": "grunge",
+        "scale_m": 0.15,
+        "seed": 771,
+        "octaves": 5
+       }
+      },
+      "source": [
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "edge_wear",
+         "wear_level": 0.55,
+         "curvature": "broad",
+         "breakup": {
+          "kind": "grunge",
+          "scale_m": 0.22,
+          "seed": 217,
+          "octaves": 5,
+          "low": 0.2,
+          "high": 0.8
+         }
+        }
+       },
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "edge_wear",
+         "wear_level": 0.6,
+         "breakup": {
+          "kind": "fbm",
+          "scale_m": 0.15,
+          "seed": 218,
+          "octaves": 4
+         }
+        },
+        "blend": "max"
+       },
+       {
+        "kind": "smoothstep",
+        "low": 0.3,
+        "high": 0.5
+       },
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "cavity_dirt",
+         "curvature": "fine",
+         "low": 0.0,
+         "high": 0.1
+        },
+        "blend": "max",
+        "opacity": 0.7
+       }
+      ]
+     }
+    ],
+    "id_material": [
+     "M_Stilt_Ceramic"
+    ],
+    "opacity": 0.56
+   },
+   {
+    "kind": "fill",
+    "name": "Frame rust tears",
+    "material": {
+     "kind": "patina",
+     "name": "rust_heavy",
+     "constants": {
+      "roughness": 0.88,
+      "metallic": 0.0
+     }
+    },
+    "channels": {
+     "basecolor": {},
+     "roughness": {},
+     "metallic": {},
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "drip_streaks",
+       "length_m": 1.5,
+       "stretch": 25,
+       "low": 0.45,
+       "high": 0.8,
+       "noise": {
+        "kind": "grunge",
+        "scale_m": 0.1,
+        "seed": 772,
+        "octaves": 5
+       }
+      },
+      "source": [
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "cavity_dirt",
+         "curvature": "fine",
+         "low": 0.0,
+         "high": 0.1
+        }
+       }
+      ]
+     }
+    ],
+    "id_material": [
+     "M_Stilt_Frame"
+    ],
+    "opacity": 0.385
+   },
+   {
+    "kind": "fill",
+    "name": "Lower-leg corrosion",
+    "material": {
+     "kind": "patina",
+     "name": "rust_heavy",
+     "constants": {
+      "roughness": 0.9,
+      "metallic": 0.0
+     }
+    },
+    "channels": {
+     "basecolor": {},
+     "roughness": {},
+     "metallic": {},
+     "normal": {
+      "opacity": 0.6
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "drip_streaks",
+       "length_m": 3.0,
+       "stretch": 5,
+       "low": 0.0,
+       "high": 1.0,
+       "noise": {
+        "kind": "grunge",
+        "scale_m": 0.35,
+        "seed": 333,
+        "octaves": 6
+       }
+      },
+      "source": [
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "position_gradient",
+         "low": 0.0,
+         "high": 0.42,
+         "invert": true
+        }
+       }
+      ]
+     },
+     {
+      "kind": "smoothstep",
+      "low": 0.36,
+      "high": 0.45999999999999996
+     }
+    ],
+    "opacity": 0.665,
+    "filters": [
+     {
+      "kind": "hsl",
+      "lightness": -0.08
+     }
+    ]
+   }
+  ],
+  "mask": []
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "recipe": "off_white_enamel_aged",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Off-white enamel, aged",
+  "material": {
+   "kind": "patina",
+   "name": "white_paint",
+   "height_scale_m": 0.001,
+   "constants": {
+    "roughness": 0.52,
+    "metallic": 0.0
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "opacity": 0.5
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {},
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [],
+  "filters": [
+   {
+    "kind": "hsl",
+    "hue": 0.0,
+    "saturation": -0.2,
+    "lightness": -0.13
+   },
+   {
+    "kind": "hsl",
+    "hue": 0.015,
+    "saturation": 0.04,
+    "lightness": -0.09,
+    "mask": [
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "moisture",
+       "scale_m": 2.5,
+       "seed": 231,
+       "octaves": 3,
+       "low": 0.35,
+       "high": 0.85
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

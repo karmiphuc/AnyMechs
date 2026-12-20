@@ -1,0 +1,101 @@
+{
+ "recipe": "rust_runoff__rust_bleed_from_chips_and_seams",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Rust bleed from chips and seams",
+  "material": {
+   "kind": "patina",
+   "name": "rust_heavy",
+   "constants": {
+    "roughness": 0.85,
+    "metallic": 0.0
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "drip_streaks",
+     "length_m": 2.5,
+     "stretch": 20,
+     "low": 0.25,
+     "high": 0.65,
+     "noise": {
+      "kind": "grunge",
+      "scale_m": 0.15,
+      "seed": 771,
+      "octaves": 5
+     }
+    },
+    "source": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "edge_wear",
+       "wear_level": 0.55,
+       "curvature": "broad",
+       "breakup": {
+        "kind": "grunge",
+        "scale_m": 0.22,
+        "seed": 217,
+        "octaves": 5,
+        "low": 0.2,
+        "high": 0.8
+       }
+      }
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "edge_wear",
+       "wear_level": 0.6,
+       "breakup": {
+        "kind": "fbm",
+        "scale_m": 0.15,
+        "seed": 218,
+        "octaves": 4
+       }
+      },
+      "blend": "max"
+     },
+     {
+      "kind": "smoothstep",
+      "low": 0.3,
+      "high": 0.5
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "cavity_dirt",
+       "curvature": "fine",
+       "low": 0.0,
+       "high": 0.1
+      },
+      "blend": "max",
+      "opacity": 0.7
+     }
+    ]
+   }
+  ],
+  "opacity": 0.56
+ }
+}

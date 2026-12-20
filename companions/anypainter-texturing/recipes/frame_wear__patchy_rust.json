@@ -1,0 +1,80 @@
+{
+ "recipe": "frame_wear__patchy_rust",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Patchy rust",
+  "material": {
+   "kind": "patina",
+   "name": "rust_heavy",
+   "constants": {
+    "roughness": 0.9,
+    "metallic": 0.0
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "opacity": 0.6
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "noise",
+    "noise": {
+     "kind": "grunge",
+     "scale_m": 0.35,
+     "seed": 615,
+     "octaves": 6,
+     "low": 0.5,
+     "high": 0.7
+    }
+   },
+   {
+    "kind": "combine",
+    "source": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "ao_dirt",
+       "low": 0.2,
+       "high": 0.9
+      }
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "edge_wear",
+       "wear_level": 0.6
+      },
+      "blend": "max"
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "position_gradient",
+       "low": 0.0,
+       "high": 0.42,
+       "invert": true
+      },
+      "blend": "max"
+     }
+    ],
+    "blend": "multiply"
+   }
+  ],
+  "opacity": 0.7
+ }
+}

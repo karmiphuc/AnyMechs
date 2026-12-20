@@ -1,0 +1,50 @@
+{
+ "recipe": "roughness_breakup",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Roughness breakup",
+  "material": {
+   "kind": "constant",
+   "constants": {
+    "roughness": 0.74
+   }
+  },
+  "channels": {
+   "basecolor": {
+    "enabled": false
+   },
+   "roughness": {},
+   "metallic": {
+    "enabled": false
+   },
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "noise",
+    "noise": {
+     "kind": "grunge",
+     "scale_m": 0.9,
+     "seed": 404,
+     "octaves": 4,
+     "low": 0.4,
+     "high": 0.8
+    }
+   }
+  ],
+  "opacity": 0.8
+ }
+}

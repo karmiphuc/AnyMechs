@@ -1,0 +1,69 @@
+{
+ "recipe": "deposits__dirt_runoff_streaks",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Dirt runoff streaks",
+  "material": {
+   "kind": "constant",
+   "constants": {
+    "basecolor": [
+     0.22,
+     0.17,
+     0.12
+    ],
+    "roughness": 0.8
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {
+    "enabled": false
+   },
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "drip_streaks",
+     "length_m": 2.5,
+     "stretch": 30,
+     "low": 0.4,
+     "high": 0.8,
+     "noise": {
+      "kind": "grunge",
+      "scale_m": 0.07,
+      "seed": 1771,
+      "octaves": 5
+     }
+    },
+    "source": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "cavity_dirt",
+       "curvature": "both",
+       "low": 0.0,
+       "high": 0.2
+      }
+     }
+    ]
+   }
+  ],
+  "opacity": 0.7
+ }
+}

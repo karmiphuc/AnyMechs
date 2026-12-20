@@ -1,0 +1,63 @@
+{
+ "recipe": "deposits__ground_splash_grime",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Ground splash grime",
+  "material": {
+   "kind": "constant",
+   "constants": {
+    "basecolor": [
+     0.25,
+     0.2,
+     0.15
+    ],
+    "roughness": 0.9
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {
+    "enabled": false
+   },
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "position_gradient",
+     "low": 0.0,
+     "high": 0.12,
+     "invert": true
+    }
+   },
+   {
+    "kind": "noise",
+    "noise": {
+     "kind": "grunge",
+     "scale_m": 0.4,
+     "seed": 55,
+     "octaves": 4,
+     "low": 0.2,
+     "high": 0.7
+    },
+    "blend": "multiply"
+   }
+  ],
+  "opacity": 0.8
+ }
+}

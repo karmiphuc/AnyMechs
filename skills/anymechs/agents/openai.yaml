@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnyMechs"
+  short_description: "Build, review and paint articulated hero mechs"
+  default_prompt: "Use $anymechs to build this walker from its front and side drawings, then check the clay and paint views."

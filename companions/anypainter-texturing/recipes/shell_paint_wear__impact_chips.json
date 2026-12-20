@@ -1,0 +1,98 @@
+{
+ "recipe": "shell_paint_wear__impact_chips",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Impact chips",
+  "material": {
+   "kind": "patina",
+   "name": "bare_steel",
+   "constants": {
+    "roughness": 0.55,
+    "metallic": 0.8,
+    "height": -0.0015
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "opacity": 0.6
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {},
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "noise",
+    "noise": {
+     "kind": "grunge",
+     "scale_m": 0.2,
+     "seed": 4242,
+     "octaves": 6,
+     "low": 0.3,
+     "high": 0.72
+    }
+   },
+   {
+    "kind": "combine",
+    "source": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "edge_wear",
+       "wear_level": 0.7,
+       "curvature": "broad"
+      }
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "position_gradient",
+       "low": 0.0,
+       "high": 0.42,
+       "invert": true
+      },
+      "blend": "max",
+      "opacity": 0.8
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "dust_top",
+       "falloff": 1.0
+      },
+      "blend": "max",
+      "opacity": 0.6
+     },
+     {
+      "kind": "constant",
+      "value": 0.45,
+      "blend": "max"
+     }
+    ],
+    "blend": "multiply"
+   },
+   {
+    "kind": "smoothstep",
+    "low": 0.42,
+    "high": 0.47
+   }
+  ],
+  "filters": [
+   {
+    "kind": "hsl",
+    "lightness": -0.4,
+    "saturation": 0.08,
+    "hue": 0.03
+   }
+  ]
+ }
+}

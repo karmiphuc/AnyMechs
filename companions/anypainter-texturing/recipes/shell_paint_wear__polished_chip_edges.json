@@ -1,0 +1,54 @@
+{
+ "recipe": "shell_paint_wear__polished_chip_edges",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Polished chip edges",
+  "material": {
+   "kind": "patina",
+   "name": "bare_steel",
+   "constants": {
+    "roughness": 0.38
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "edge_wear",
+     "wear_level": 0.25,
+     "breakup": {
+      "kind": "fbm",
+      "scale_m": 0.4,
+      "seed": 911,
+      "octaves": 3
+     }
+    }
+   },
+   {
+    "kind": "smoothstep",
+    "low": 0.3,
+    "high": 0.8
+   }
+  ],
+  "opacity": 0.35
+ }
+}

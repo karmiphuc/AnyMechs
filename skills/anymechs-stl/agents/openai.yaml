@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnyMechs STL workshop"
+  short_description: "Turn print shells into joint-local mech parts"
+  default_prompt: "Use $anymechs-stl to inventory my print bed and pack the hinges into a reusable articulated mesh."

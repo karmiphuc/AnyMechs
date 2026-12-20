@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnyMechs motion"
+  short_description: "Check gait, recoil and grounded mech collapses"
+  default_prompt: "Use $anymechs-motion to check the walker on a slope and verify its recoil and grounded collapse."

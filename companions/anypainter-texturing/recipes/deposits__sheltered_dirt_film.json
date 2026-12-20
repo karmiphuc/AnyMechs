@@ -1,0 +1,78 @@
+{
+ "recipe": "deposits__sheltered_dirt_film",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Sheltered dirt film",
+  "material": {
+   "kind": "constant",
+   "constants": {
+    "basecolor": [
+     0.7,
+     0.63,
+     0.55
+    ]
+   }
+  },
+  "channels": {
+   "basecolor": {
+    "blend": "multiply"
+   },
+   "roughness": {
+    "enabled": false
+   },
+   "metallic": {
+    "enabled": false
+   },
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "light",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "falloff": 0.6
+    }
+   },
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "ao_dirt",
+     "low": 0.0,
+     "high": 0.8
+    },
+    "blend": "max"
+   },
+   {
+    "kind": "noise",
+    "noise": {
+     "kind": "moisture",
+     "scale_m": 1.5,
+     "seed": 3131,
+     "octaves": 5,
+     "low": 0.3,
+     "high": 0.8
+    },
+    "blend": "multiply"
+   }
+  ],
+  "opacity": 0.9
+ }
+}

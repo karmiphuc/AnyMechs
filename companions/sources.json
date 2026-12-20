@@ -1,0 +1,93 @@
+{
+  "kenneth705/hero-skills": {
+    "commit": "6e89c9561ffab0132f4aeb7da8c62a154c5a48b0",
+    "files": {
+      "anymachine-hero/SKILL.md": "8be5bf9db632ab7061e5039fef73209bf7602f86",
+      "anymachine-hero/references/bake-and-textures.md": "a3f5d732ed14bd0b45c937a2fd5947acb631bb14",
+      "anymachine-hero/references/evidence.md": "d4f0ace6bb43d3554207ccaa956560bd56b93553",
+      "anymachine-hero/references/geometry-gates.md": "434036af7c87eb03d633e466f3ee54dcd4e72318",
+      "anymachine-hero/references/process.md": "8b95bd3e4820d49ddcddddba5725d5adf6ab14ab",
+      "anymachine-hero/references/recipes.md": "aa4dd7538241b8b147d94dd6366a8a8699117195",
+      "anymachine-hero/references/unreal.md": "4db175717c2d8de981ed107c1f94a070157193a9",
+      "anymachine-hero/scripts/clay_render.py": "adef2f59636eb55ed1797c39f9b9aa83d221d27c",
+      "anymachine-hero/scripts/geometry_audit.py": "f3b500039e9938c05050910a8fa066751899d068",
+      "anymachine-hero/scripts/hero_geo.py": "7e3b4ef027aad1af30409a119049d13d061eccc5",
+      "anymachine-hero/scripts/selftest.py": "e0b02c4e76ad857d432395ec3af2a09854d15b14",
+      "hero-target-loop/SKILL.md": "5ad02d3822acbecffc643f2d058ca89780534525",
+      "hero-target-loop/references/review_prompt_parts.md": "985afbd28f14ea431849c6ddba4b2c57256b1a6e",
+      "hero-target-loop/references/slab-case-study.md": "79e513cf2bdc5cee2c1aa2766681d3c12cf267f9",
+      "hero-target-loop/scripts/contact_sheet.py": "144707251164b418b905adc5f3826b00b90e0dfa",
+      "hero-target-loop/scripts/fit_camera.py": "e8d5510c91bdb1f5ee69be02f03938c73d35c817",
+      "hero-target-loop/scripts/mcpcall.py": "a5b827d0b6c33fe4cb5430c2e83430b4d9592374",
+      "hero-target-loop/scripts/side_by_side.py": "178c9f7887eced54ba6ef657d93d986fa92b84dd",
+      "hero-target-loop/scripts/start_blender_mcp.sh": "30536429e9c0955c5e1a15009eece6c351f4021a",
+      "hero-target-loop/LICENSE": "9efc3d462e2f2e6c1f8930a283c8ca0cd2b0a708",
+      "anymachine-hero/LICENSE": "9efc3d462e2f2e6c1f8930a283c8ca0cd2b0a708"
+    },
+    "localOverrides": {
+      "hero-target-loop/SKILL.md": "75f36c9af3f51f92aaa6491fed16e536d38ab6f6"
+    }
+  },
+  "kenneth705/anypainter": {
+    "commit": "cc3873b4ffcdc667a2759e9bdeb9962dc6b90a6e",
+    "files": {
+      "anypainter-texturing/SKILL.md": "a5e523ae8c441a1a14731f094891fb99dd3f363e",
+      "anypainter-texturing/examples/shell_v08_plan.json": "d7a81f961be07e52593aa14a6984b15b53239069",
+      "anypainter-texturing/examples/stilt_v6_plan.json": "42605559d24bb922bd86758624cc575cc96366c3",
+      "anypainter-texturing/recipes/README.md": "614dbc7bcf629eadc17bbe8aef3ae816e1728cb8",
+      "anypainter-texturing/recipes/dark_frame_enamel.json": "d785f46c0e788c3c92e15b9ad8e6b2db3278d514",
+      "anypainter-texturing/recipes/deposits.json": "4a9661a9cc47255c20ab5d3ab54c42a1920ff85f",
+      "anypainter-texturing/recipes/deposits__cavity_seam_grime.json": "727d4510c93d1fb7faa1a991f58b254db40d3ddf",
+      "anypainter-texturing/recipes/deposits__dirt_runoff_streaks.json": "d8cfb72377571728347cd92f032b1d4ffa274b9a",
+      "anypainter-texturing/recipes/deposits__dust_on_upward_faces.json": "46e776ed58a1786274f40b4c717f5657a6523d1d",
+      "anypainter-texturing/recipes/deposits__general_weathering_tone.json": "5c0990d7b195bcc160cf16bde7aea59cfceac9cf",
+      "anypainter-texturing/recipes/deposits__ground_splash_grime.json": "0dee3f25a071b2cf115dce2340789072aed0651f",
+      "anypainter-texturing/recipes/deposits__sheltered_dirt_film.json": "e007d941365b9fcce0998e175b6ad74de22aed3f",
+      "anypainter-texturing/recipes/deposits__washed_dirt_film.json": "0aaffffe05dfafac3b07b628acc8ea984b06004d",
+      "anypainter-texturing/recipes/frame_wear.json": "3b8a830083fd5238af547cca91258db79c69381a",
+      "anypainter-texturing/recipes/frame_wear__edge_highlights.json": "eac5d573fc2a8312f806138dad9412e13359ec21",
+      "anypainter-texturing/recipes/frame_wear__fine_scratches.json": "dcbb861878d57602315c22c2c1a8a1112a6ad619",
+      "anypainter-texturing/recipes/frame_wear__grime_mottling.json": "dc3bcb0b85785e50b1e66c894ae1d3acc6837394",
+      "anypainter-texturing/recipes/frame_wear__patchy_rust.json": "259cbc0243f495a741066679a88b545a2a9a2c5d",
+      "anypainter-texturing/recipes/off_white_enamel_aged.json": "fb286a526168555fd1158f1b61fe35c708f04f6e",
+      "anypainter-texturing/recipes/poster_collage.json": "1ebde5d3a17470c83c87047c5263a9955f6d909f",
+      "anypainter-texturing/recipes/poster_collage__layer.json": "223fad0b884fdf8069af99b2b9783951632b7729",
+      "anypainter-texturing/recipes/roughness_breakup.json": "c92cdc3edcce7d817db02a781e11741484959b17",
+      "anypainter-texturing/recipes/rust_runoff.json": "3c908981c6fad2c9305c197dd7f8effd4c69bf27",
+      "anypainter-texturing/recipes/rust_runoff__frame_rust_tears.json": "26f89e99e42be216d47ca134c1e8c96ceab32699",
+      "anypainter-texturing/recipes/rust_runoff__lower_leg_corrosion.json": "72be55bd00009876d5731ca9176c997de0c957e1",
+      "anypainter-texturing/recipes/rust_runoff__rust_bleed_from_chips_and_seams.json": "3961b252c5b90e3bbeaecf493543580cb6368eeb",
+      "anypainter-texturing/recipes/shell_paint_wear.json": "80883299dcbec089095fab20b2a2c18a46305905",
+      "anypainter-texturing/recipes/shell_paint_wear__chips_to_dark_steel.json": "b361f54d305bc810697e1f435006b6ac679c2609",
+      "anypainter-texturing/recipes/shell_paint_wear__flaked_patches.json": "5b91480ee860695806af43778e7955dcbdad545b",
+      "anypainter-texturing/recipes/shell_paint_wear__impact_chips.json": "793c6df6a561d7979e4067656e3362d9b164e27e",
+      "anypainter-texturing/recipes/shell_paint_wear__polished_chip_edges.json": "121c9d82a754371f23c5b3814cd17941df9dc564",
+      "anypainter-texturing/recipes/shell_paint_wear__rust_in_chips.json": "4cd22012bbab01a2fb3fd0690d23a7a816b8eaf9",
+      "anypainter-texturing/recipes/source_base.json": "0b513a75a70b051afc6669aa9c1cce5a2a6a70a3",
+      "anypainter-texturing/references/failure_log.md": "9e71ff308fece642258ceba067a321e550b9f528",
+      "anypainter-texturing/references/lessons.md": "b03bc825f3287c794c90fea1661f4f15929247c5",
+      "anypainter-texturing/references/painter_import.md": "b77d919294af241f7749e1b4048f24eb3b8631ae",
+      "anypainter-texturing/references/review_gate.md": "8b5d90fb0c54f64d2f84bc93923f44a00f44c67d",
+      "anypainter-texturing/references/stack_authoring.md": "fe547c6e14df76c63c902a5d5a30404f6f93b2d0",
+      "anypainter-texturing/scripts/compose_stack.py": "6fd0315d9f1c4d8612197cb457bba3b8569cd4af",
+      "anypainter-texturing/scripts/extract_recipes.py": "5d0d8cde1f6dec4c60b3f31afe358a3991a28f5c",
+      "anypainter-texturing/scripts/normal_strength.py": "f4e96840dfe35148ca90dc452a5ac468e1fcba7b",
+      "anypainter-texturing/scripts/qa_check.py": "3cdbabd0c2053949be55fd1d5146fb7b28d0ed85",
+      "anypainter-texturing/scripts/visible_change.py": "a4a1626bdff0554f18a4d60a15d2a895bb554211",
+      "anypainter-texturing/LICENSE": "9efc3d462e2f2e6c1f8930a283c8ca0cd2b0a708",
+      "anypainter-texturing/schemas/weathering_schema.py": "d7cfd8dcda53162ceb3e743f954bf81232796875"
+    }
+  },
+  "apekshik/anymachine": {
+    "commit": "13dfead28a5a09d1d5c80091ece1d0862deee2b7",
+    "files": {
+      "anymachine/LICENSE": "197f55410b49744956cb69236d4d2c586973c7aa",
+      "anymachine/PIPELINE.md": "841a24ea16fe774ca0669cc5fc4f4a7881eef494",
+      "anymachine/hardsurface/NOTES.md": "2b8118531f446c2aa8f5741d62c5b0b420954420"
+    },
+    "localOverrides": {
+      "anymachine/PIPELINE.md": "4f714cf06def2aeb964494cf6822d1129405bee8",
+      "anymachine/hardsurface/NOTES.md": "1df245dd3981cff42a872ac3fae230a6a12103ac"
+    }
+  }
+}

@@ -1,0 +1,481 @@
+{
+ "recipe": "deposits",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "folder",
+  "name": "Deposits",
+  "layers": [
+   {
+    "kind": "fill",
+    "name": "Washed dirt film",
+    "material": {
+     "kind": "constant",
+     "constants": {
+      "basecolor": [
+       0.72,
+       0.64,
+       0.54
+      ]
+     }
+    },
+    "channels": {
+     "basecolor": {
+      "blend": "multiply"
+     },
+     "roughness": {
+      "enabled": false
+     },
+     "metallic": {
+      "enabled": false
+     },
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "drip_streaks",
+       "length_m": 5.0,
+       "stretch": 12,
+       "low": 0.05,
+       "high": 0.8,
+       "noise": {
+        "kind": "fbm",
+        "scale_m": 0.35,
+        "seed": 2771,
+        "octaves": 5
+       }
+      },
+      "source": [
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "edge_wear",
+         "wear_level": 0.8,
+         "curvature": "both"
+        }
+       },
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "cavity_dirt",
+         "curvature": "both",
+         "low": 0.0,
+         "high": 0.2
+        },
+        "blend": "max"
+       }
+      ]
+     }
+    ],
+    "id_material": [
+     "M_Stilt_Ceramic"
+    ],
+    "opacity": 0.85
+   },
+   {
+    "kind": "fill",
+    "name": "Sheltered dirt film",
+    "material": {
+     "kind": "constant",
+     "constants": {
+      "basecolor": [
+       0.7,
+       0.63,
+       0.55
+      ]
+     }
+    },
+    "channels": {
+     "basecolor": {
+      "blend": "multiply"
+     },
+     "roughness": {
+      "enabled": false
+     },
+     "metallic": {
+      "enabled": false
+     },
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "light",
+       "axis": [
+        0,
+        0,
+        -1
+       ],
+       "falloff": 0.6
+      }
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "ao_dirt",
+       "low": 0.0,
+       "high": 0.8
+      },
+      "blend": "max"
+     },
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "moisture",
+       "scale_m": 1.5,
+       "seed": 3131,
+       "octaves": 5,
+       "low": 0.3,
+       "high": 0.8
+      },
+      "blend": "multiply"
+     }
+    ],
+    "id_material": [
+     "M_Stilt_Ceramic"
+    ],
+    "opacity": 0.9
+   },
+   {
+    "kind": "fill",
+    "name": "General weathering tone",
+    "material": {
+     "kind": "constant",
+     "constants": {
+      "basecolor": [
+       0.76,
+       0.73,
+       0.69
+      ]
+     }
+    },
+    "channels": {
+     "basecolor": {
+      "blend": "multiply"
+     },
+     "roughness": {
+      "enabled": false
+     },
+     "metallic": {
+      "enabled": false
+     },
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "clouds",
+       "scale_m": 0.8,
+       "seed": 5151,
+       "octaves": 6,
+       "low": 0.25,
+       "high": 0.8
+      }
+     },
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "grunge",
+       "scale_m": 0.15,
+       "seed": 5152,
+       "octaves": 4,
+       "low": 0.2,
+       "high": 0.9
+      },
+      "blend": "multiply",
+      "opacity": 0.5
+     }
+    ],
+    "id_material": [
+     "M_Stilt_Ceramic"
+    ],
+    "opacity": 0.8
+   },
+   {
+    "kind": "fill",
+    "name": "Cavity & seam grime",
+    "material": {
+     "kind": "constant",
+     "constants": {
+      "basecolor": [
+       0.13,
+       0.11,
+       0.09
+      ],
+      "roughness": 0.82,
+      "ao": 0.75
+     }
+    },
+    "channels": {
+     "basecolor": {},
+     "roughness": {},
+     "metallic": {
+      "enabled": false
+     },
+     "normal": {
+      "enabled": false
+     },
+     "ao": {},
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "ao_dirt",
+       "low": 0.35,
+       "high": 0.95
+      }
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "cavity_dirt",
+       "low": 0.0,
+       "high": 0.15
+      },
+      "blend": "max"
+     },
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "grunge",
+       "scale_m": 0.5,
+       "seed": 842,
+       "octaves": 4,
+       "low": 0.15,
+       "high": 0.75
+      },
+      "blend": "multiply"
+     }
+    ],
+    "opacity": 0.85
+   },
+   {
+    "kind": "fill",
+    "name": "Dirt runoff streaks",
+    "material": {
+     "kind": "constant",
+     "constants": {
+      "basecolor": [
+       0.22,
+       0.17,
+       0.12
+      ],
+      "roughness": 0.8
+     }
+    },
+    "channels": {
+     "basecolor": {},
+     "roughness": {},
+     "metallic": {
+      "enabled": false
+     },
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "drip_streaks",
+       "length_m": 2.5,
+       "stretch": 30,
+       "low": 0.4,
+       "high": 0.8,
+       "noise": {
+        "kind": "grunge",
+        "scale_m": 0.07,
+        "seed": 1771,
+        "octaves": 5
+       }
+      },
+      "source": [
+       {
+        "kind": "generator",
+        "generator": {
+         "kind": "cavity_dirt",
+         "curvature": "both",
+         "low": 0.0,
+         "high": 0.2
+        }
+       }
+      ]
+     }
+    ],
+    "opacity": 0.7
+   },
+   {
+    "kind": "fill",
+    "name": "Ground splash grime",
+    "material": {
+     "kind": "constant",
+     "constants": {
+      "basecolor": [
+       0.25,
+       0.2,
+       0.15
+      ],
+      "roughness": 0.9
+     }
+    },
+    "channels": {
+     "basecolor": {},
+     "roughness": {},
+     "metallic": {
+      "enabled": false
+     },
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "position_gradient",
+       "low": 0.0,
+       "high": 0.12,
+       "invert": true
+      }
+     },
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "grunge",
+       "scale_m": 0.4,
+       "seed": 55,
+       "octaves": 4,
+       "low": 0.2,
+       "high": 0.7
+      },
+      "blend": "multiply"
+     }
+    ],
+    "opacity": 0.8
+   },
+   {
+    "kind": "fill",
+    "name": "Dust on upward faces",
+    "material": {
+     "kind": "constant",
+     "constants": {
+      "basecolor": [
+       0.62,
+       0.57,
+       0.5
+      ],
+      "roughness": 0.9
+     }
+    },
+    "channels": {
+     "basecolor": {
+      "blend": "multiply"
+     },
+     "roughness": {},
+     "metallic": {
+      "enabled": false
+     },
+     "normal": {
+      "enabled": false
+     },
+     "ao": {
+      "enabled": false
+     },
+     "height": {
+      "enabled": false
+     },
+     "emissive": {
+      "enabled": false
+     }
+    },
+    "mask": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "dust_top",
+       "falloff": 2.0,
+       "low": 0.2,
+       "high": 0.9
+      }
+     },
+     {
+      "kind": "noise",
+      "noise": {
+       "kind": "fbm",
+       "scale_m": 0.5,
+       "seed": 6,
+       "octaves": 4,
+       "low": 0.3,
+       "high": 0.8
+      },
+      "blend": "multiply"
+     }
+    ],
+    "opacity": 0.55
+   }
+  ],
+  "mask": []
+ }
+}

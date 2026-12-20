@@ -1,0 +1,64 @@
+{
+ "recipe": "rust_runoff__frame_rust_tears",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Frame rust tears",
+  "material": {
+   "kind": "patina",
+   "name": "rust_heavy",
+   "constants": {
+    "roughness": 0.88,
+    "metallic": 0.0
+   }
+  },
+  "channels": {
+   "basecolor": {},
+   "roughness": {},
+   "metallic": {},
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "drip_streaks",
+     "length_m": 1.5,
+     "stretch": 25,
+     "low": 0.45,
+     "high": 0.8,
+     "noise": {
+      "kind": "grunge",
+      "scale_m": 0.1,
+      "seed": 772,
+      "octaves": 5
+     }
+    },
+    "source": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "cavity_dirt",
+       "curvature": "fine",
+       "low": 0.0,
+       "high": 0.1
+      }
+     }
+    ]
+   }
+  ],
+  "opacity": 0.385
+ }
+}

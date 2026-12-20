@@ -1,0 +1,81 @@
+{
+ "recipe": "deposits__washed_dirt_film",
+ "source": "stilt_painted_worn_v6 (Kenneth accepted 2026-11-28)",
+ "reference_world_height_m": 30.0,
+ "node": {
+  "kind": "fill",
+  "name": "Washed dirt film",
+  "material": {
+   "kind": "constant",
+   "constants": {
+    "basecolor": [
+     0.72,
+     0.64,
+     0.54
+    ]
+   }
+  },
+  "channels": {
+   "basecolor": {
+    "blend": "multiply"
+   },
+   "roughness": {
+    "enabled": false
+   },
+   "metallic": {
+    "enabled": false
+   },
+   "normal": {
+    "enabled": false
+   },
+   "ao": {
+    "enabled": false
+   },
+   "height": {
+    "enabled": false
+   },
+   "emissive": {
+    "enabled": false
+   }
+  },
+  "mask": [
+   {
+    "kind": "generator",
+    "generator": {
+     "kind": "drip_streaks",
+     "length_m": 5.0,
+     "stretch": 12,
+     "low": 0.05,
+     "high": 0.8,
+     "noise": {
+      "kind": "fbm",
+      "scale_m": 0.35,
+      "seed": 2771,
+      "octaves": 5
+     }
+    },
+    "source": [
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "edge_wear",
+       "wear_level": 0.8,
+       "curvature": "both"
+      }
+     },
+     {
+      "kind": "generator",
+      "generator": {
+       "kind": "cavity_dirt",
+       "curvature": "both",
+       "low": 0.0,
+       "high": 0.2
+      },
+      "blend": "max"
+     }
+    ]
+   }
+  ],
+  "opacity": 0.85
+ }
+}

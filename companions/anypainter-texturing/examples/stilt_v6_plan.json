@@ -1,0 +1,88 @@
+{
+ "materials_dir": "../../../../materials",
+ "source_tex": "work/jobs/stilt/source_tex/1024",
+ "world_scale": 1.0,
+ "layers": [
+  {
+   "recipe": "source_base",
+   "name": "Original sensor surfaces",
+   "id_material": [
+    "M_Stilt_Emit_Sensor"
+   ]
+  },
+  {
+   "recipe": "dark_frame_enamel",
+   "id_material": [
+    "M_Stilt_Frame"
+   ]
+  },
+  {
+   "recipe": "off_white_enamel_aged",
+   "id_material": [
+    "M_Stilt_Ceramic"
+   ]
+  },
+  {
+   "recipe": "roughness_breakup",
+   "id_material": [
+    "M_Stilt_Ceramic",
+    "M_Stilt_Frame"
+   ]
+  },
+  {
+   "recipe": "shell_paint_wear",
+   "id_material": [
+    "M_Stilt_Ceramic"
+   ]
+  },
+  {
+   "recipe": "frame_wear",
+   "id_material": [
+    "M_Stilt_Frame"
+   ]
+  },
+  {
+   "recipe": "rust_runoff",
+   "id_material": [
+    "M_Stilt_Ceramic",
+    "M_Stilt_Frame"
+   ],
+   "child_targets": {
+    "Rust bleed from chips and seams": {
+     "id_material": [
+      "M_Stilt_Ceramic"
+     ]
+    },
+    "Frame rust tears": {
+     "id_material": [
+      "M_Stilt_Frame"
+     ]
+    }
+   }
+  },
+  {
+   "recipe": "deposits",
+   "id_material": [
+    "M_Stilt_Ceramic",
+    "M_Stilt_Frame"
+   ],
+   "child_targets": {
+    "Washed dirt film": {
+     "id_material": [
+      "M_Stilt_Ceramic"
+     ]
+    },
+    "Sheltered dirt film": {
+     "id_material": [
+      "M_Stilt_Ceramic"
+     ]
+    },
+    "General weathering tone": {
+     "id_material": [
+      "M_Stilt_Ceramic"
+     ]
+    }
+   }
+  }
+ ]
+}

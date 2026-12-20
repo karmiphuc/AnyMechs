@@ -1,0 +1,13 @@
+{
+  "metres_per_unit": 0.02,
+  "parts": [
+    {
+      "file": "hinge.stl", "shell": 0, "joint": "left", "paint": "ivory",
+      "pivot": [0, 0, 5], "tier": 0, "near": 1400, "far": 140, "sharp_degrees": 12
+    },
+    {
+      "file": "hinge.stl", "shell": 0, "joint": "right", "paint": "slate",
+      "pivot": [0, 0, 5], "mirror_x": true, "tier": 0, "near": 1400, "far": 140, "sharp_degrees": 12
+    }
+  ]
+}
