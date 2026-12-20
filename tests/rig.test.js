@@ -87,6 +87,34 @@ test('supplementary profiles separate the guns and frame the Breach refit at the
   }
 })
 
+test('muzzle depth changes under a refit that preserves both front landmarks', () => {
+  const stock = buildWalker('Rampart'), breach = buildWalker('Rampart', 'RMP-B')
+  const { width, height, views } = planViews(stock)
+  const [front, port, starboard] = views.slice(0, 3).map(v => lensFor(v, width / height))
+  const pixel = (p, camera) => {
+    const { x, y } = p.clone().project(camera)
+    return [(1+x)*width/2, (1-y)*height/2]
+  }
+  // Projected outlet centers on the original 1080 by 900 images.
+  const portColumns = [[349.57, 139.02], [142.90, 368.77]]
+  try {
+    for (const [fit, {rig}] of [stock, breach].entries()) {
+      rig.root.updateMatrixWorld(true)
+      for (const slot of [0,1]) {
+        const p = rig.muzzle(slot, 0, new Vector3())
+        const [x,y] = pixel(p, front), [left,row] = pixel(p, port), [right] = pixel(p, starboard)
+        assert(Math.abs(x - [781.40,298.60][slot]) < .5)
+        assert(Math.abs(y - 365.72) < .5 && Math.abs(row-y) < 1e-5)
+        assert(Math.abs(left - portColumns[fit][slot]) < .5)
+        assert(Math.abs(left + right - width) < 1e-5)
+      }
+    }
+  } finally {
+    stock.rig.dispose()
+    breach.rig.dispose()
+  }
+})
+
 test('a coating swap preserves the shape, socket positions and other instances', () => {
   const a = buildWalker(12, 'stock', { team:0, wing:1 })
   const b = buildWalker(12, 'stock', { team:1, wing:2 })

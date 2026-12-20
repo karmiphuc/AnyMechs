@@ -39,7 +39,17 @@ In an AnyMechs checkout, the upstream guides and tools live under `companions/`.
 
 ### Audit at a stated scale
 
-Use `pixels per metre = viewport height / (2 * camera distance * tan(vertical FOV / 2))`. At 1080 px, 48 degrees and 12 m this is about 101 px/m. Judge the high at a named close view or the bake's texel density. The macro default in a Blender helper can overbuild the field rig.
+For an orthographic view use `pixels per metre = image height / view.span` at full resolution. For perspective at the target depth use `viewport height / (2 * camera distance * tan(vertical FOV / 2))`. At 1080 px, 48 degrees and 12 m this is about 101 px/m. Judge the high at a named close view or the bake's texel density. The macro default in a Blender helper can overbuild the field rig.
+
+### Measure the posed rig
+
+Pair each critical height with a width or profile depth before adding details. On an upright drawing with soles at world Y zero, `row = soleRow - worldY * sheetPixelsPerMetre`. Record target, actual and signed error along each axis. Derive tolerances from the drawing's line width. After changing a parent plate, check its lettering, fasteners and vents at a grazing angle.
+
+Match the pose, fit, livery seed and camera. Update the world transforms. On these single-bone meshes `projectedBounds` in `src/rig.js` applies `bone.matrixWorld * boneInverse` to each bind vertex before projection. Measure the pivot for a joint, the relevant vertices for a hem and the outlet for a muzzle. Restrict each selection to the part of interest. A launcher can set the overall height while the helmet sits too low.
+
+Try `node --test --test-name-pattern "muzzle depth" tests/rig.test.js` in the workshop. At 1080 by 900, Rampart's stock framing gives 59.86 pixels per metre. Both fits put the arm outlets on row 365.72 and at the same front columns. In the port elevation the first outlet moves from column 349.57 to 142.90. The second moves from 139.02 to 368.77. Check the starboard elevation too. This fixture records the example's registered firing points. A new reference needs its own measured targets.
+
+### Audit the stock mesh in Blender
 
 From an AnyMechs checkout with Blender on PATH or `BLENDER` pointing to the executable, run the following example.
 

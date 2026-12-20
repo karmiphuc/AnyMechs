@@ -70,7 +70,7 @@ Inspect the [clay sheet](docs/clay.jpg) and [paint sheet](docs/paint.jpg). Each 
 npm run compare
 ```
 
-With Chrome and Blender installed, this command generates the stock and Breach views, a hinge test and `evidence.json` in a fresh `results/comparison-*` directory. Both fits share a camera plan, pose and finish. The [offset and top views](docs/occlusion.png) separate the barrels without changing the measured profiles.
+With Chrome and Blender installed, this command generates the stock and Breach views, a hinge test and `evidence.json` in a fresh `results/comparison-*` directory. Both fits share a camera plan, pose and finish. The [offset and top views](docs/occlusion.png) separate the barrels without changing the measured profiles. The [landmark test](skills/anymechs/references/hero-review.md#measure-the-posed-rig) shows why the front view alone misses a 207-pixel shift in muzzle depth.
 
 ![Stock and Breach compared in clay and paint at identical scale](docs/profiles.png)
 

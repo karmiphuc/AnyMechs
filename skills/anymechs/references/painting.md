@@ -10,6 +10,14 @@ Use `$anypainter-texturing` for [AnyPainter Studio](https://github.com/kenneth70
 - **Procedural Three.js walker or packed film/STL parts.** Apply the same layer decisions through the game's material attributes and shader. Preserve team recoloring. The static audit scene has one `Factory paint` material and a `Paint` vertex color layer. It loses material boundaries and live shader effects. A print also lacks a dependable UV layout. Separate and name the source surfaces before using their IDs for an offline bake. Screen captures of `npm run review -- Rampart results/r01 --phase paint` show the current game material. They do not run AnyPainter.
 - **Repaint of an accepted model.** Lock the geometry, framing, pose, illumination, team, seed and wing. Start from the existing finish and retain the player's markings. If the user supplies a working stack, preserve its ordering, projections and blend decisions. A new hole, dent in the silhouette or scavenged panel belongs in a separate geometry round.
 
+### When a fleet shares material maps
+
+In a host with per-chassis surface maps, keep the chassis index, UV convention and layer assignment alongside the texture recipe. Use stable panel UVs for lettering and hand-placed damage. Keep random wear offsets on tileable detail. Reserve separate material IDs for optics, seals and polished rods. Check a refit, a detached plate and a distant unit for layer leakage.
+
+One packing option stores tangent normal X and Y in red and green, and linear roughness in blue. Decode `xy = rg * 2 - 1`, reconstruct positive Z with `sqrt(max(0, 1 - dot(xy, xy)))` and normalize. Sample as data. Each layer needs its own mip chain. At RGBA8 with mipmaps, allow about 0.33 MiB per 256-square layer or 5.33 MiB per 1024-square layer. The bundled viewer uses separate steel maps.
+
+After a geometry or paint edit, regenerate expected layers in memory. Compare the decoded normal and roughness channels by layer against the shipped maps. Averaging paint over stock vertices can change roughness even when all UVs and normals match. Resolve stale layers before capturing portraits. Inspect both profiles and the receiver under a moving highlight.
+
 ## Plan the layers from the machine's job
 
 Write a few lines in the job brief about its scale, operating environment, service age, repairs and maintenance. State what stays clean. Map the cause to a part, direction, mask and material response. A siege gun leaves residue at the muzzle brake and the rear of a launcher. An interceptor's shin guard can be sand-scoured on the leading edge while the inside face stays shaded. A freshly changed service door interrupts the color and wear history. Give one panel a reason to differ before varying the whole machine.
