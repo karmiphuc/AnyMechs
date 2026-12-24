@@ -23,6 +23,7 @@ Follow the [hero review](references/hero-review.md) from the first blockout. It 
 - **Film or existing rig.** Trace the actual evaluated scene and pose. Reuse the strongest revision. Keep an editable high source and move its pivots and contact points to a runtime skeleton. Check handedness, axis conversion and negative scale before judging the shape.
 - **STL or print bed.** Use `$anymechs-stl` for shell inventory, joint-local packing, winding and material IDs. Preserve useful castings individually. A new articulated frame may carry just the supplied barrels.
 - **Motion, impact or support loss.** Use `$anymechs-motion` for planted steps, powered joints, detached hardware and collapse. Check that near, distant and detached assemblies agree.
+- **Slow scene or game.** Use the optional `$anymechs-performance` for benchmarks, loading, lighter shapes at a distance and frame time.
 - **Game integration.** Follow the host's animation, save, equipment and batching contracts. Use the [assembly checklist](references/assembly.md) for stable identities, rig budgets, independent weapon mounts and variant coverage.
 
 ## Reproduce a review

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnyMechs performance"
+  short_description: "Speed up scenes and games full of mechs"
+  default_prompt: "Use $anymechs-performance to profile this scene, build a fixed benchmark and cut its loading and frame time without changing how it looks or plays."

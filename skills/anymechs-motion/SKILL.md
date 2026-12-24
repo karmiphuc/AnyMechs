@@ -15,6 +15,15 @@ Name the actual source pose and preserve its scale. Identify the load-bearing co
 - Attach the cylinder base to the load-bearing parent and the rod end to the moving lug. Aim the pair after the leg solve. Plot pin distance over one cycle. Expose enough of the rod to read the movement. Leave material inside the sleeve at full reach.
 - Parent the muzzle to the recoiling slide. Test pitch and yaw extremes against the ground, breastplate and shoulder returns. Verify a burst visits distinct tubes. Sample full recoil and the settled transform. The slide should return to the same stop at more than one simulation rate.
 
+## Weight
+
+- Give each planted foot its own place in the world until its turn to step. A foot placed from the hull's speed slides whenever the machine brakes, turns or is shoved.
+- Let the hull sink after each footfall and nod a moment later. Scale the sink, dust, sound and camera shake with mass.
+- Keep one foot of a heavy machine on the ground at all times. At speed lengthen the stride before quickening it. Light machines may leave the ground for a moment.
+- Raise the heel early on a heavy leg, so the shin carries the foot and the ankle bends less.
+- With more than two legs, lift them in an order that skips a neighbour. Any two raised feet then have a planted one between them.
+- Test arms, skirts and shins against each other through a whole stride, twisted and aiming up and down, not just at rest. When a raised knee needs the room, fold the elbow, swing the arm out or lift the waist a little.
+
 ## Losing support
 
 Identify the host's rules for disabled arms, legs and jets. The examples treat a missing arm as loss of its own equipment, a failed leg as a limp and two failed legs as collapse. Keep a transition local to one instance. Preserve socket indices and unaffected parts through detail changes.

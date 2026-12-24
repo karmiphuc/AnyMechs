@@ -73,9 +73,11 @@ export function sectionDamage(shin, plates) {
 
 export function armorMaterial(state = uniform(new THREE.Vector3(0, 1, 0)), scorch, tint, wear, scars) {
   const mat = new THREE.MeshStandardNodeMaterial()
-  const albedo = attribute('pigment', 'vec4')
+  // A triangle thinner than a pixel can be read beside its edge under multisampling.
+  // Paint that changes between corners overshoots there and a far walker flares up.
+  const albedo = attribute('pigment', 'vec4').clamp()
   const color = tint ? albedo.rgb.mul(albedo.rgb).mul(tint) : albedo.rgb.mul(albedo.rgb)
-  const surface = attribute('surface', 'vec4')
+  const surface = attribute('surface', 'vec4').clamp()
   const edge = attribute('edgeDistance', 'vec4')
   const coordinates = wear ? uv().add(wear) : uv()
   const dirt = texture(wearMap ??= makeWearMap(), coordinates)

@@ -31,13 +31,14 @@ Read the guides directly or install them into a project's skills directory. Run 
 node tools/install.mjs ../my-project/.agents/skills --companions
 ```
 
-The installer lists every directory it adds or skips. It leaves existing skills untouched. Omit `--companions` for just the three AnyMechs skills. Installing the guides does not start Blender, install add-ons or run external services.
+The installer lists every directory it adds or skips. It leaves existing skills untouched. Omit `--companions` for just the three AnyMechs skills. Add `--performance` for the optional guide to faster scenes and games. Installing the guides does not start Blender, install add-ons or run external services.
 
 | Skill | Start here |
 | --- | --- |
 | [`$anymechs`](skills/anymechs/SKILL.md) | Match a brief, recover the profile and depth, separate armor from mechanical parts, place four hardpoints and review clay before paint. |
 | [`$anymechs-stl`](skills/anymechs-stl/SKILL.md) | Inventory shells from an STL or ZIP, choose pivots, mirror a part and build a joint-local mesh with near and far index buffers. |
 | [`$anymechs-motion`](skills/anymechs-motion/SKILL.md) | Check planted feet, actuator travel, turns, recoil, limb loss and collapse. |
+| [`$anymechs-performance`](skills/anymechs-performance/SKILL.md) (optional) | Benchmark a scene or game full of models, then cut its loading time, simulation, triangles and shadows without changing the result. |
 
 A starting prompt for a new build
 
@@ -79,6 +80,14 @@ With Chrome and Blender installed, this command generates the stock and Breach v
 [Generate the sample hinge](examples/knuckle.mjs) or follow the [print-bed guide](skills/anymechs-stl/SKILL.md) with your own source. The [recipe](examples/knuckle.json) sets a 12-degree normal split to keep the bevel from rounding the flat bearing face. The mirrored copy reverses winding. Compare the opening at 896 and 140 triangles before choosing the distance at which to switch.
 
 ![Hinge from five directions, with the source and mirrored near and far meshes](docs/hinge.png)
+
+### 4. Lighten a walker
+
+```sh
+npm run lighten -- Rampart
+```
+
+Prints how many triangles the walker needs at 40, 80, 160 and 320 m for a surface error of about one pixel. The [script](skills/anymechs-performance/scripts/lighten.js) works on any Three.js mesh with normals.
 
 ## Run the tests
 
