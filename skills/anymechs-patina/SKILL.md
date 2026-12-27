@@ -66,7 +66,7 @@ Fixing a Patina part to a moving bone has not been tried.
 | rusty sheet, roughness | mean .82 |
 | rusty sheet, albedo | green .43. Red minus blue from .11 to .3 becomes the rust film |
 
-Export at 2048 for the blue plate and 1024 for the rusty sheet, with `--profile png --normal gl`. Pack with Patina's own Python, which has Pillow:
+Export at 2048 for the blue plate and 1024 for the rusty sheet, with `--profile png --normal gl`. Pack with Patina's own Python, which has Pillow (on Windows `.venv/Scripts/python.exe`):
 
 ```sh
 ../patina-toolset/.venv/bin/python skills/anymechs-patina/scripts/pack_viewer_maps.py blue out/blue my-maps
