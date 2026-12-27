@@ -31,7 +31,7 @@ Read the guides directly or install them into a project's skills directory. Run 
 node tools/install.mjs ../my-project/.agents/skills --companions
 ```
 
-The installer lists every directory it adds or skips. It leaves existing skills untouched. Omit `--companions` for just the three AnyMechs skills. Add `--performance` for the optional guide to faster scenes and games. Installing the guides does not start Blender, install add-ons or run external services.
+The installer lists every directory it adds or skips. It leaves existing skills untouched. Omit `--companions` for just the three AnyMechs skills. Add `--performance` for the optional guide to faster scenes and games, and `--patina` for the optional guide to props and metals drawn by [Patina](https://github.com/Kim2091/patina-toolset). Installing the guides does not start Blender, install add-ons or run external services.
 
 | Skill | Start here |
 | --- | --- |
@@ -39,6 +39,7 @@ The installer lists every directory it adds or skips. It leaves existing skills 
 | [`$anymechs-stl`](skills/anymechs-stl/SKILL.md) | Inventory shells from an STL or ZIP, choose pivots, mirror a part and build a joint-local mesh with near and far index buffers. |
 | [`$anymechs-motion`](skills/anymechs-motion/SKILL.md) | Check planted feet, actuator travel, turns, recoil, limb loss and collapse. |
 | [`$anymechs-performance`](skills/anymechs-performance/SKILL.md) (optional) | Benchmark a scene or game full of models, then cut its loading time, simulation, triangles and shadows without changing the result. |
+| [`$anymechs-patina`](skills/anymechs-patina/SKILL.md) (optional) | Build a static prop as glTF, or draw a new tiling metal, with Patina when it is installed. Nothing else here needs it. |
 
 A starting prompt for a new build
 
