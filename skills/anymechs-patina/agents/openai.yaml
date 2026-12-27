@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnyMechs with Patina"
+  short_description: "Optional: props and metals drawn by Patina"
+  default_prompt: "Use $anymechs-patina to decide whether Patina suits this prop, build it if Patina is installed, and review it beside my mechs."

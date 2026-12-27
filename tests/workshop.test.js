@@ -60,6 +60,9 @@ test('install keeps existing skills and adds only selected packages with their l
   assert.deepEqual(readdirSync(temp).sort(), [...core, 'anymachine-hero','hero-target-loop','anypainter-texturing'].sort())
   run('--performance')
   assert(existsSync(join(temp, 'anymechs-performance/scripts/lighten.js')))
+  assert(!existsSync(join(temp, 'anymechs-patina')))
+  run('--patina')
+  assert(existsSync(join(temp, 'anymechs-patina/scripts/pack_viewer_maps.py')))
   for (const name of readdirSync(temp)) {
     const guide = read(join(temp,name,'SKILL.md'))
     assert.equal(guide.match(/^name: (.+)$/m)?.[1], name)
